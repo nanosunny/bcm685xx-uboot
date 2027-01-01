@@ -10,6 +10,11 @@ config TARGET_BCM96856
 	depends on ARCH_BCMBCA
 	imply OF_UPSTREAM
 
+config TARGET_TEWA_1100E
+	bool "Tianyi TEWA-1100E (BCM68560_B1)"
+	depends on ARCH_BCMBCA
+	imply OF_UPSTREAM
+
 config SYS_SOC
 	default "bcm6856"
 
