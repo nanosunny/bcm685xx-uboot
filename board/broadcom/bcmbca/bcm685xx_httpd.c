@@ -176,7 +176,11 @@ static void tewa_http_info(struct http_json *json)
 		json_string(json, "FiberHome HG5382A3 U-Boot 2026.07");
 	}
 #else
+#ifdef CONFIG_BCM685XX_BOARD_TEWA_1100E
+	json_printf(json, ",\"board_id\":\"tewa-1100e\",\"board_name\":\"TEWA-1100E\"");
+#else
 	json_printf(json, ",\"board_id\":\"tewa-1108v\",\"board_name\":\"TEWA-1108V\"");
+#endif
 	json_printf(json, ",\"soc\":\"BCM68560_B1\",\"boot_cmd\":\"bcm_boot\"");
 	json_printf(json, ",\"led_count\":6,\"supports_rebuild\":true,\"supports_dualboot_stock\":false");
 	json_printf(json, ",\"supports_return_to_stock\":true,\"supports_stock_direct\":false,\"supports_uboot_update\":true");
@@ -185,7 +189,11 @@ static void tewa_http_info(struct http_json *json)
 	json_printf(json, ",\"factory_backup_targets\":[\"loader\",\"bob\",\"data\"]");
 	json_printf(json, ",\"stock_backup_targets\":[\"loader\",\"bob\",\"data\",\"rootfs2\",\"frwk2\"]");
 	json_printf(json, ",\"project_version\":");
+#ifdef CONFIG_BCM685XX_BOARD_TEWA_1100E
+	json_string(json, "TEWA-1100E U-Boot 2026.07");
+#else
 	json_string(json, "TEWA-1108V U-Boot 2026.07");
+#endif
 #endif
 	json_printf(json, ",\"env_vol\":");
 	json_string(json, env_vol);
