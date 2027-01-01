@@ -1,0 +1,40 @@
+name: Build BCM685xx U-Boot for TEWA-1100E
+on:
+push:
+branches: [ main, master ]
+pull_request:
+branches: [ main, master ]
+workflow_dispatch:
+
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- name: 拉取项目源码
+uses: actions/checkout@v4
+with:
+submodules: recursive
+fetch-depth: 0
+  - name: 安装系统依赖
+    run: |
+      sudo apt update
+      sudo apt install -y build-essential gcc make bison flex libssl-dev libelf-dev device-tree-compiler
+      sudo apt install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+  - name: 导入TEWA-1100E编译配置
+    run: |
+      make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- tewa_1100e_defconfig
+
+  - name: 全量编译U-Boot
+    run: |
+      make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
+
+  - name: 上传编译输出产物
+    uses: actions/upload-artifact@v4
+    with:
+      name: u-boot-tewa-1100e-output
+      path: |
+        u-boot.bin
+        u-boot.srec
+        u-boot.map
+      retention-days: 30
