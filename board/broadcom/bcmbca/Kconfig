@@ -130,7 +130,7 @@ config BCM685XX_BOARD_TEWA_1108V
 	bool "Tianyi TEWA-1108V (BCM68560_B1) board support"
 	select BCM685XX_BOARD_BCM6856_FLD
 	help
-	  Enable TEWA-1108V GPIO/LED marquee, Reset button latch, FLD-safe
+	Enable TEWA-1108V GPIO/LED marquee, Reset button latch, FLD-safe
 	  dual-boot (OpenWrt / stock), 64 KiB factory validation, and Web
 	  Recovery hooks.	  
 
