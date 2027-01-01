@@ -1,5 +1,5 @@
 name: Build BCM685xx U-Boot for TEWA-1100E
-on:
+  on:
 push:
 branches: [ main, master ]
 pull_request:
@@ -7,14 +7,14 @@ branches: [ main, master ]
 workflow_dispatch:
 
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- name: 拉取项目源码
-uses: actions/checkout@v4
-with:
-submodules: recursive
-fetch-depth: 0
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: 拉取项目源码
+    uses: actions/checkout@v4
+    with:
+    submodules: recursive
+    fetch-depth: 0
   - name: 安装系统依赖
     run: |
       sudo apt update
