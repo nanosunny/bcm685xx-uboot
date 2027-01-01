@@ -111,13 +111,9 @@ config BCM685XX_BOARD_BCM6856_FLD
 	bool
 	depends on BCM6856
 
-choice
-	prompt "Broadcom BCM68560_B1 board variant"
-	depends on BCM6856
-	default BCM685XX_BOARD_TEWA_1108V
-
 config BCM685XX_BOARD_TEWA_1100E
 	bool "Tianyi TEWA-1100E (BCM68560_B1) board support"
+	depends on BCM6856
 	select BCM685XX_BOARD_BCM6856_FLD
 	help
 	  Enable TEWA-1100E GPIO/LED marquee, Reset button latch, FLD-safe
@@ -126,6 +122,8 @@ config BCM685XX_BOARD_TEWA_1100E
 
 config BCM685XX_BOARD_TEWA_1108V
 	bool "Tianyi TEWA-1108V (BCM68560_B1) board support"
+	depends on BCM6856
+	default y if BCM6856 && !BCM685XX_BOARD_TEWA_1100E && !BCM685XX_BOARD_FIBERHOME_HG5382A3
 	select BCM685XX_BOARD_BCM6856_FLD
 	help
 	  Enable TEWA-1108V GPIO/LED marquee, Reset button latch, FLD-safe
@@ -134,13 +132,12 @@ config BCM685XX_BOARD_TEWA_1108V
 
 config BCM685XX_BOARD_FIBERHOME_HG5382A3
 	bool "FiberHome HG5382A3 (BCM68560_B1 / 968560REF) board support"
+	depends on BCM6856
 	select BCM685XX_BOARD_BCM6856_FLD
 	help
 	  Enable FiberHome HG5382A3 (968560REF) BCA parallel-LED marquee,
 	  Reset button latch, GPIO 13 2.5G RTL8221B reset, FLD-safe dual-boot
 	  (OpenWrt / stock), 64 KiB factory validation, and Web Recovery hooks.
-
-endchoice
 
 config BCM685XX_BOARD_SONY_G3000T
 	bool "Sony NSD-G3000T (BCM68580_B0 / MARINER) board support"
