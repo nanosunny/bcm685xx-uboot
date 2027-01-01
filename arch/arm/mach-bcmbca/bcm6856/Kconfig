@@ -2,19 +2,10 @@
 #
 # (C) Copyright 2022 Broadcom Ltd
 #
-
-if TARGET_TEWA_1100E
-
-config SYS_CONFIG_NAME
-	default "tewa_1100e"
+if BCM6856
 
 config TARGET_BCM96856
 	bool "Broadcom 6856 Reference Board"
-	depends on ARCH_BCMBCA
-	imply OF_UPSTREAM
-
-config TARGET_TEWA_1100E
-	bool "Tianyi TEWA-1100E (BCM68560_B1)"
 	depends on ARCH_BCMBCA
 	imply OF_UPSTREAM
 
@@ -24,3 +15,12 @@ config SYS_SOC
 source "board/broadcom/bcmbca/Kconfig"
 
 endif
+
+config SYS_CONFIG_NAME
+	default "tewa_1100e"
+
+config TARGET_TEWA_1100E
+	bool "Tianyi TEWA-1100E (BCM68560_B1)"
+	depends on ARCH_BCMBCA
+	imply OF_UPSTREAM
+
