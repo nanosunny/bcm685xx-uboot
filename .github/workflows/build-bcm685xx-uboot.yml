@@ -16,20 +16,38 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-          
+
       - name: 安装系统依赖
         run: |
           sudo apt update
-          sudo apt install -y build-essential gcc make bison flex libssl-dev libelf-dev device-tree-compiler libgnutls28-dev
+          sudo apt install -y build-essential gcc make bison flex libssl-dev libelf-dev device-tree-compiler libgnutls28-dev uuid-dev
           sudo apt install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
       - name: 导入TEWA-1100E编译配置
         run: |
           make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- tewa_1100e_defconfig
 
+      - name: 校验机型开关与设备树绑定
+        run: |
+          grep -q '^CONFIG_BCM685XX_BOARD_TEWA_1100E=y$' .config \
+            || { echo 'FAIL: 板级开关未选中 TEWA-1100E'; exit 1; }
+          grep -q '^CONFIG_TARGET_BCM96856=y$' .config \
+            || { echo 'FAIL: 未沿用 BCM96856 参考目标，OF_UPSTREAM 可能失效'; exit 1; }
+          grep -q '^CONFIG_DEFAULT_DEVICE_TREE="broadcom/bcmbca/bcm68560-tewa-1100e"$' .config \
+            || { echo 'FAIL: 设备树配置值不符'; exit 1; }
+          test -f dts/upstream/src/arm64/broadcom/bcmbca/bcm68560-tewa-1100e.dts \
+            || { echo 'FAIL: 设备树源文件缺失'; exit 1; }
+
       - name: 全量编译U-Boot
         run: |
           make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
+
+      - name: 校验编译产物的机型标识
+        run: |
+          grep -a -q 'TEWA-1100E' u-boot.bin \
+            || { echo 'FAIL: 镜像中未见 TEWA-1100E 标识，内嵌设备树可能仍是参考板'; exit 1; }
+          grep -a -q 'Tianyi TEWA-1100E' u-boot.bin \
+            || { echo 'WARN: 未匹配设备树 model 串，请人工复核'; }
 
       - name: 上传编译输出产物
         uses: actions/upload-artifact@v4
