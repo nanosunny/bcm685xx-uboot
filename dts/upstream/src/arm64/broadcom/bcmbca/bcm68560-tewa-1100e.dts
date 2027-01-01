@@ -1,10 +1,147 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Tianyi TEWA-1100E (Broadcom BCM68560_B1 / BCM6856 family) U-Boot device tree.
+ * Derived from the TEWA-1108V board tree (same BCM68560_B1 SoC family).
+ * NOTE: front-panel LED GPIOs, Reset button GPIO, external PHY reset and the
+ * NAND partition layout below follow the TEWA-1108V reference values and MUST
+ * be re-verified against the TEWA-1100E hardware before flashing.
+ */
+
 /dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/leds/common.h>
+
 #include "bcm6856.dtsi"
+
 / {
-	model = "Tianyi TEWA-1100E";
+	model = "Tianyi TEWA-1100E (Broadcom BCM68560_B1)";
 	compatible = "brcm,tewa-1100e", "brcm,bcm6856", "brcm,bcmbca";
-	aliases { serial0 = &uart0; };
-	chosen { stdout-path = "serial0:115200n8"; };
-	memory@0 { device_type = "memory"; reg = <0x0 0x0 0x0 0x04000000>; };
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x0 0x0 0x20000000>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-power {
+			label = "power";
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_POWER;
+			gpios = <&gpio0 16 GPIO_ACTIVE_LOW>;
+			default-state = "on";
+		};
+
+		led-pon {
+			label = "pon";
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_STATUS;
+			gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-los {
+			label = "los";
+			color = <LED_COLOR_ID_RED>;
+			function = LED_FUNCTION_FAULT;
+			gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-wan {
+			label = "wan";
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_WAN;
+			gpios = <&gpio0 15 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-lan5 {
+			label = "lan5";
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_LAN;
+			gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-voip1 {
+			label = "voip1";
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_INDICATOR;
+			gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		key-reset {
+			label = "reset";
+			linux,code = <KEY_RESTART>;
+			gpios = <&gpio2 18 GPIO_ACTIVE_LOW>;
+		};
+	};
 };
-&uart0 { status = "okay"; };
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&uart0 {
+	status = "okay";
+};
+
+&{/bus@ff800000/watchdog@480} {
+	clocks = <&periph_clk>;
+};
+
+&hsspi {
+	status = "okay";
+};
+
+&nand_controller {
+	brcm,wp-not-connected;
+	status = "okay";
+};
+
+&nandcs {
+	nand-on-flash-bbt;
+	brcm,nand-ecc-use-strap;
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		partition@0 {
+			label = "loader";
+			reg = <0x0 0x200000>;
+			read-only;
+		};
+
+		partition@200000 {
+			label = "image";
+			reg = <0x200000 0xfd00000>;
+		};
+	};
+};
+
+#include "bcm685xx-eth.dtsi"
