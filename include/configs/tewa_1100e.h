@@ -4,7 +4,7 @@
  */
 
 #ifndef __BCM96856_H
-#define __BCM96856_H
+#define __TEWA_1100E_H
 
 #define CFG_SYS_SDRAM_BASE		0x00000000
 
