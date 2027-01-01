@@ -3,7 +3,10 @@
 # (C) Copyright 2022 Broadcom Ltd
 #
 
-if BCM6856
+if TARGET_TEWA_1100E
+
+config SYS_CONFIG_NAME
+	default "tewa_1100e"
 
 config TARGET_BCM96856
 	bool "Broadcom 6856 Reference Board"
