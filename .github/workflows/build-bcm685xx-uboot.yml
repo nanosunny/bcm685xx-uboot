@@ -16,11 +16,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-
+          
       - name: 安装系统依赖
         run: |
           sudo apt update
-          sudo apt install -y build-essential gcc make bison flex libssl-dev libelf-dev device-tree-compiler
+          sudo apt install -y build-essential gcc make bison flex libssl-dev libelf-dev device-tree-compiler libgnutls28-dev
           sudo apt install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
       - name: 导入TEWA-1100E编译配置
